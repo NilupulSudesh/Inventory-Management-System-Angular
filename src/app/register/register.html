@@ -1,0 +1,44 @@
+<h1 class="ims">
+  WellCome
+  <img src="https://img.icons8.com/?size=100&id=115213&format=png&color=000000" alt="Logo" />
+</h1>
+
+
+<div class="auth-container">
+  <h2>Register</h2>
+  <p *ngIf="message" class="message">{{ message }}</p>
+
+  <form (ngSubmit)="handleSubmit()">
+    <input
+      type="text"
+      placeholder="Name ..."
+      [(ngModel)]="formData.name"
+      name="name"
+      required
+    />
+    <input
+      type="email"
+      placeholder="Email ..."
+      [(ngModel)]="formData.email"
+      name="email"
+      required
+    />
+    <input
+      type="password"
+      placeholder="Psssword ..."
+      [(ngModel)]="formData.password"
+      name="password"
+      required
+    />
+    <input
+      type="number"
+      placeholder="Phone Number ..."
+      [(ngModel)]="formData.phoneNumber"
+      name="phoneNumber"
+      required
+    />
+
+    <button type="submit">Register</button>
+  </form>
+  <p>Already have an account?<a routerLink="/login" routerLinkActive="router-link-active" >Login</a></p>
+</div>
